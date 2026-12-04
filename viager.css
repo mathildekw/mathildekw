@@ -93,6 +93,25 @@ body.viager-page .hero .btn.primary {
 }
 .viager-calculator summary { padding-block: 10px; font-weight: 700; }
 
+.viager-callback {
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+.viager-callback iframe {
+  display: block;
+  border: 0;
+}
+
+.viager-callback details {
+  border-top: 1px solid var(--mk-line);
+}
+
+.viager-callback summary {
+  min-height: 44px;
+  padding-block: 10px;
+}
+
 body.viager-page .hero .viager-portrait {
   display: block;
   width: 100%;
