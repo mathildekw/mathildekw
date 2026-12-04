@@ -1,0 +1,194 @@
+body.viager-page main > .hero {
+  background: var(--mk-cream) !important;
+  color: var(--mk-deep);
+  padding-block: var(--mk-space-section);
+}
+
+body.viager-page main > .hero::before,
+body.viager-page main > .hero::after {
+  display: none;
+}
+
+body.viager-page .hero > .hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(24px, 5vw, 72px);
+  align-items: center;
+  min-height: 0;
+}
+
+body.viager-page .hero :is(h1, .eyebrow, .viager-guide) {
+  color: var(--mk-deep) !important;
+}
+
+body.viager-page .hero :is(.lead, .viager-note) {
+  color: var(--mk-muted) !important;
+}
+
+body.viager-page .hero .eyebrow {
+  font-size: 0.875rem;
+}
+
+body.viager-page .hero .lead {
+  font-size: clamp(1.0625rem, 2vw, 1.25rem);
+  line-height: 1.55;
+}
+
+body.viager-page .hero .btn.primary {
+  background: var(--mk-deep) !important;
+  color: var(--mk-white) !important;
+  font-size: 1rem;
+}
+
+.viager-guide {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-underline-offset: 0.25em;
+}
+
+.viager-page main .viager-note {
+  margin-top: 16px;
+  font-size: 0.9375rem;
+}
+
+.viager-page .mk-global-footer h3 { color: var(--mk-white); }
+
+.viager-calculator {
+  display: grid;
+  gap: 14px;
+}
+.viager-calculator label { display: grid; gap: 5px; font-weight: 700; }
+.viager-calculator label[hidden] { display: none; }
+.viager-calculator :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--mk-muted);
+  border-radius: 8px;
+  background: var(--mk-white);
+  color: var(--mk-deep);
+  font: inherit;
+}
+.viager-calculator small, .viager-calculator #viager-fees-note {
+  color: var(--mk-muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+.viager-results { align-self: start; }
+.viager-monthly { font-size: clamp(1.5rem, 4vw, 2.5rem); font-weight: 700; }
+.viager-results dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 12px;
+}
+.viager-results dd { margin: 0; text-align: right; font-weight: 700; }
+.viager-results details { margin-block: 20px; }
+.viager-results summary { min-height: 44px; }
+.viager-calculator input[type="range"] {
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--mk-deep);
+}
+.viager-calculator summary { padding-block: 10px; font-weight: 700; }
+
+body.viager-page .hero .viager-portrait {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 35%;
+  border-radius: var(--mk-radius);
+}
+
+body.viager-page main > .section {
+  padding-block: var(--mk-space-section);
+  background: var(--mk-surface);
+}
+
+body.viager-page main > .section.alt {
+  background: var(--mk-cream);
+}
+
+@media (max-width: 768px) {
+  body.viager-page .hero > .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.viager-page .hero .viager-portrait {
+    aspect-ratio: 4 / 3;
+  }
+}
+body.viager-page {
+  margin: 0;
+  background: var(--mk-surface);
+  color: var(--mk-deep);
+  font: 1rem/1.65 var(--mk-sans);
+}
+
+.viager-page *, .viager-page *::before, .viager-page *::after {
+  box-sizing: border-box;
+}
+
+.viager-page main .wrap {
+  width: min(var(--mk-content), calc(100% - clamp(36px, 8vw, 128px)));
+  margin-inline: auto;
+}
+
+body.viager-page main :is(h1, h2, h3) {
+  color: var(--mk-deep);
+  font-family: var(--mk-sans);
+  font-weight: 700;
+  line-height: 1.12;
+  margin: 0 0 0.6em;
+  text-wrap: balance;
+}
+
+body.viager-page main h1 { font-size: clamp(2.15rem, 5.4vw, 4.65rem); }
+body.viager-page main h2 { font-size: clamp(1.65rem, 3.6vw, 3rem); }
+body.viager-page main h3 { font-size: clamp(1.15rem, 2vw, 1.5rem); }
+
+.viager-page main p { margin: 0 0 1rem; }
+.viager-page .eyebrow {
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.viager-page .section-head { max-width: 760px; margin-bottom: 24px; }
+.viager-page :is(.grid, .conversion-panel, .steps, .faq-mini) {
+  display: grid;
+  gap: 16px;
+}
+.viager-page .grid.two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.viager-page .conversion-panel { grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); }
+.viager-page .conversion-panel span { display: block; margin-top: 8px; }
+.viager-page :is(.card, .conversion-panel > div, .step, .form-promise) {
+  padding: clamp(18px, 3vw, 32px);
+  background: var(--mk-surface);
+  border: 1px solid var(--mk-line);
+  border-radius: var(--mk-radius);
+}
+.viager-page :is(.card, .step) p:last-child { margin-bottom: 0; }
+.viager-page main .note { margin-top: 16px; }
+.viager-page .faq-mini details { border-bottom: 1px solid var(--mk-line); }
+.viager-page .faq-mini summary { min-height: 44px; padding-block: 12px; font-weight: 700; cursor: pointer; }
+.viager-page .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.viager-page .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid var(--mk-deep);
+  border-radius: 99px;
+  color: var(--mk-deep);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+.viager-page .btn.primary { background: var(--mk-deep); color: var(--mk-white); }
+.viager-page .sticky-whatsapp { display: none; }
+
