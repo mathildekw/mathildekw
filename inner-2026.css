@@ -286,3 +286,8 @@ body.notary-page .notary-disclaimer{max-width:980px;margin:22px 0 0;color:var(--
   body.notary-page .notary-result dl div{align-items:flex-start;flex-direction:column;gap:6px}
   body.notary-page .notary-result dd{text-align:left}
 }
+
+/* Estimation : cette banniere est claire, contrairement aux heros historiques. */
+body.seo-page.estimation-page .hero.estimation-band-hero .hero-grid>.estimation-hero-copy:first-child h1{color:var(--kw-dark,#0c3431)!important}
+body.seo-page.estimation-page .hero.estimation-band-hero .hero-grid>.estimation-hero-copy:first-child p{color:var(--kw-ink,#123633)!important}
+body.seo-page.estimation-page .hero.estimation-band-hero .hero-grid>.estimation-hero-copy:first-child .eyebrow{color:#b94e3b!important}

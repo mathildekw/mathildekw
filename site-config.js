@@ -12,7 +12,7 @@ window.MK_SITE_CONFIG = {
     endpointLabel: "form-intake"
   },
   contact: {
-    whatsapp: "33782475958",
+    whatsapp: "68988078247",
     phoneDisplay: "88 07 82 47",
     phoneHref: "+68988078247"
   },
