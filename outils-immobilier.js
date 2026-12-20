@@ -112,7 +112,7 @@ async function submitLead(payload, status, eventName) {
   status.textContent = "Envoi en cours...";
   if (!endpoint) {
     status.textContent = "La connexion automatique des leads n’est pas encore configurée. Écris à Mathilde sur WhatsApp pour transmettre ta demande maintenant.";
-    status.insertAdjacentHTML("beforeend", ' <a href="https://wa.me/33782475958" target="_blank" rel="noopener">Ouvrir WhatsApp</a>');
+    status.insertAdjacentHTML("beforeend", ' <a href="https://wa.me/68988078247" target="_blank" rel="noopener">Ouvrir WhatsApp</a>');
     return false;
   }
   try {

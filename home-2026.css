@@ -153,3 +153,17 @@ body.home-26{background:#f8f4ec;color:#123633}
 .home-26 .h26-seal{animation:h26-seal-float 4.5s ease-in-out infinite}
 @keyframes h26-seal-float{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(-4deg) translateY(-9px)}}
 @media(prefers-reduced-motion:reduce){.home-26 .h26-hero-grid>div:first-child,.home-26 .h26-hero-bg,.home-26 .h26-proof,.home-26 .h26-seal{animation:none!important}}
+
+/* Garder les grandes accroches dans leur zone et un apercu foncier sans WebGL. */
+.home-26 .h26-foncier .h26-section-head{grid-template-columns:minmax(0,1fr) minmax(0,.76fr);gap:clamp(24px,5vw,70px)}
+.home-26 .h26-foncier .h26-section-head h2{overflow-wrap:normal;text-wrap:balance;max-inline-size:none}
+.home-26 .h26-foncier .h26-foncier-viewer{background:#082d2a url('/images/horizon-static.svg') center/contain no-repeat}
+.home-26 .h26-foncier-viewer.hz-fallback{display:flex;align-items:flex-end;justify-content:center;padding:16px}
+.home-26 .h26-foncier-viewer.hz-fallback p{margin:0;padding:8px 14px;border-radius:999px;background:#082d2a;color:#fff;font-size:12px;line-height:1.35}
+@media(min-width:961px){
+  .home-26 .h26-hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px)}
+  body.home-26.mk-shell-ready .h26-hero h1,.home-26 .h26-hero h1{font-size:clamp(52px,5vw,82px);line-height:.92;overflow-wrap:normal}
+}
+@media(max-width:960px){
+  .home-26 .h26-foncier .h26-section-head,.home-26 .h26-foncier-grid{grid-template-columns:minmax(0,1fr)}
+}

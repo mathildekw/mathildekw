@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 510" role="img" aria-labelledby="title description">
+<title id="title">Projet HORIZON — illustration conceptuelle</title><desc id="description">Terrain fictif isométrique, courbes de relief et volumes conceptuels. Aucune donnée cadastrale réelle.</desc>
+<defs>
+  <radialGradient id="bg" cx="62%" cy="30%" r="72%"><stop stop-color="#245650"/><stop offset="1" stop-color="#082d2a"/></radialGradient>
+  <linearGradient id="land" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a9ca94"/><stop offset=".57" stop-color="#6a9774"/><stop offset="1" stop-color="#416e62"/></linearGradient>
+  <pattern id="grid" patternUnits="userSpaceOnUse" width="35" height="35"><path d="M0 0H35V35" fill="none" stroke="#e0f3d4" stroke-opacity=".075"/></pattern>
+  <clipPath id="parcel"><path d="M111 233 262 120 459 116 621 224 550 346 356 388 165 319Z"/></clipPath>
+</defs>
+<rect width="760" height="510" fill="url(#bg)"/><rect width="760" height="510" fill="url(#grid)"/>
+<circle cx="384" cy="252" r="201" stroke="#c9ff72" stroke-opacity=".1" fill="none"/><circle cx="384" cy="252" r="169" stroke="#c9ff72" stroke-opacity=".1" fill="none"/>
+<path d="M98 277 357 428 660 308 452 197Z" fill="#071d1e" opacity=".55"/>
+<path d="M111 233 165 319 356 388 550 346 621 224 621 259 550 376 356 421 165 350 111 263Z" fill="#294e45" stroke="#86a681" stroke-opacity=".45" stroke-width="1.5"/>
+<path d="M165 319 356 388 550 346 550 376 356 421 165 350Z" fill="#4d7462" opacity=".8"/>
+<path d="M111 233 262 120 459 116 621 224 550 346 356 388 165 319Z" fill="url(#land)" stroke="#c9ff72" stroke-width="3" stroke-linejoin="round"/>
+<g clip-path="url(#parcel)" fill="none" stroke="#e6f4d1" stroke-width="1.6" opacity=".7">
+<path d="M94 284Q230 267 309 176T570 112"/><path d="M112 305Q254 293 331 204T605 133"/><path d="M133 328Q284 319 352 231T623 166"/><path d="M169 350Q321 352 391 264T648 203"/><path d="M227 373Q364 374 428 297T655 252"/>
+<path d="M168 255Q240 256 326 326L367 377" stroke="#f4f0df" stroke-width="13" opacity=".55"/>
+</g>
+<g stroke="#f6e6c6" stroke-width="1.4" stroke-linejoin="round">
+<path d="M305 194 352 171 412 204 365 229Z" fill="#efe5ca"/><path d="M305 194 365 229 365 254 305 220Z" fill="#a9b49a"/><path d="M365 229 412 204 412 230 365 254Z" fill="#7e9281"/>
+<path d="M420 247 467 224 527 257 480 282Z" fill="#efe5ca"/><path d="M420 247 480 282 480 308 420 274Z" fill="#a9b49a"/><path d="M480 282 527 257 527 283 480 308Z" fill="#7e9281"/>
+</g>
+<g font-family="Arial,sans-serif" font-size="12" fill="#f8f4ec" letter-spacing="1"><path d="M459 116 503 82H606" stroke="#c9ff72" fill="none"/><text x="508" y="74">RELIEF CONCEPTUEL</text><path d="M480 282 532 319H675" stroke="#c9ff72" fill="none"/><text x="537" y="310">IMPLANTATION</text></g>
+<text x="380" y="452" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="2.1" fill="#c9ff72" text-anchor="middle">PARCELLE FICTIVE · VUE CONCEPTUELLE</text>
+</svg>
