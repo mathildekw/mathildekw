@@ -1,0 +1,31 @@
+.taapuna-intro,
+.taapuna-gallery {
+  display: grid;
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
+
+.taapuna-intro {
+  align-items: center;
+}
+
+.taapuna-intro img,
+.taapuna-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius, 16px);
+}
+
+.taapuna-gallery {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 900px) {
+  .taapuna-intro {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  }
+
+  .taapuna-gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
