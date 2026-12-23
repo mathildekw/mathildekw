@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="./global-shell.css?v=13">
   <link rel="stylesheet" href="./taapuna-va3281.css">
   <script defer src="./global-shell.js?v=11"></script>
+  <script defer src="./taapuna-va3281.js"></script>
 </head>
 <body class="seo-page">
   <main id="main">
@@ -19,8 +20,9 @@
         <div>
         <p class="eyebrow">Punaauia · Les Terrasses de Taapuna</p>
         <h1>Un T3 au dernier étage, face à Moorea</h1>
-        <p>Depuis la terrasse couverte, regarde le soleil se coucher sur le lagon. Cet appartement de 69,70 m² est vendu meublé et équipé, avec une place de parking couverte.</p>
-        <a class="btn btn-primary" href="#contact-taapuna">Demander une visite</a>
+        <p>Une terrasse couverte face au lagon, deux chambres et une pièce de vie ouverte sur le coucher du soleil. Ce T3 de 69,70 m² est libre, vendu meublé et équipé, avec son parking couvert.</p>
+        <p class="taapuna-price"><strong>38 000 000 F CFP</strong><br>Frais d’agence inclus</p>
+        <a class="btn primary" href="#visite-360">Demander l’accès à la visite 360°</a>
         <a class="btn" href="#photos-taapuna">Voir les photos</a>
         </div>
         <img src="./images/taapuna-va3281/terrasse.jpg" alt="Coucher de soleil sur le lagon depuis la terrasse de l’appartement" width="1448" height="1086" fetchpriority="high">
@@ -37,6 +39,15 @@
           <a href="./images/taapuna-va3281/chambre.jpg" aria-label="Agrandir la photo — Chambre avec vue depuis la fenêtre"><img src="./images/taapuna-va3281/chambre.jpg" alt="Chambre avec vue depuis la fenêtre" width="1448" height="1086" loading="lazy"></a>
           <a href="./images/taapuna-va3281/salle-eau.jpg" aria-label="Agrandir la photo — Salle d’eau avec douche et meuble vasque"><img src="./images/taapuna-va3281/salle-eau.jpg" alt="Salle d’eau avec douche et meuble vasque" width="1448" height="1086" loading="lazy"></a>
         </div>
+        <dialog id="taapuna-photos" aria-label="Photos de l’appartement">
+          <form method="dialog"><button type="submit">Fermer</button></form>
+          <img alt="">
+          <div class="taapuna-photo-controls">
+            <button type="button" data-step="-1" aria-label="Photo précédente">←</button>
+            <p aria-live="polite"></p>
+            <button type="button" data-step="1" aria-label="Photo suivante">→</button>
+          </div>
+        </dialog>
       </div>
     </section>
     <section class="section alt" aria-labelledby="agencement">
@@ -48,12 +59,16 @@
         <div class="grid two">
           <article class="card">
             <h3>30 m² de pièce de vie</h3>
-            <p>Le séjour climatisé de 16,70 m² s’ouvre sur une terrasse couverte de 15,10 m² orientée ouest. La cuisine américaine de 13,30 m² est équipée d’un four, d’une plaque et d’une hotte, avec des rangements et un bar.</p>
+            <p>Le séjour climatisé de 16,70 m² et la cuisine ouverte de 13,30 m² forment un même espace. Le bar sert aussi bien pour un café que pour recevoir. Four, plaque, hotte et rangements sont déjà en place.</p>
           </article>
           <article class="card">
             <h3>Deux chambres et une buanderie</h3>
             <p>Les chambres mesurent 14,40 m² et 11,20 m². L’une est climatisée. L’appartement comprend aussi une salle d’eau avec douche à l’italienne, un WC indépendant et un chauffe-eau solaire.</p>
           </article>
+        </div>
+        <div class="grid two">
+          <article class="card"><h3>Une vraie pièce à vivre dehors</h3><p>Avec 15,10 m² couverts, la terrasse offre la place d’installer une table et un coin détente. Son orientation ouest donne sur le lagon et Moorea, avec le coucher du soleil en fin de journée.</p></article>
+          <article class="card"><h3>Un emménagement plus simple</h3><p>Le logement est libre et vendu meublé et équipé. La buanderie libère de la place dans la cuisine, le WC est indépendant et la place couverte de 12 m² permet de se garer à l’abri.</p></article>
         </div>
       </div>
     </section>
@@ -61,13 +76,18 @@
       <div class="wrap">
         <h2 id="residence">Au début du lotissement Taapuna</h2>
         <p>Livrée en 2006, la résidence clôturée et arborée compte 36 logements répartis dans quatre bâtiments. L’appartement se situe au 3e et dernier étage, accessible par escalier.</p>
-        <p>L’appartement est libre. Une place de stationnement couverte de 12 m², au rez-de-chaussée, est incluse.</p>
+        <p>Tu profites d’un dernier étage sans voisin au-dessus. La résidence se situe au début du lotissement, avec un accès rapide à la route de ceinture pour tes déplacements sur la côte ouest.</p>
       </div>
     </section>
     <section id="visite-360" class="section alt" aria-labelledby="titre-visite-360">
       <div class="wrap">
         <h2 id="titre-visite-360">Visite virtuelle à 360°</h2>
-        <p>Explore le séjour, la terrasse et les autres espaces à ton rythme. L’accès en ligne se fera après un court formulaire.</p>
+        <p>Demande ton accès pour explorer le séjour, la terrasse et les autres espaces à ton rythme. Si ton financement est encore en cours, tu peux aussi demander un premier rendez-vous offert avec notre courtier.</p>
+        <details class="taapuna-form">
+          <summary class="btn primary">Afficher le formulaire</summary>
+          <iframe src="https://tally.so/embed/4aj9aO?hideTitle=1&transparentBackground=1" title="Demander l’accès à la visite virtuelle de Taapuna" loading="lazy" width="100%" height="850"></iframe>
+          <p><a href="https://tally.so/r/4aj9aO">Ouvrir le formulaire dans Tally</a></p>
+        </details>
       </div>
     </section>
     <section id="contact-taapuna" class="section alt" aria-labelledby="visite">

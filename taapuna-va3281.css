@@ -29,3 +29,11 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+.taapuna-price strong { font-size: clamp(1.75rem, 4vw, 3rem); }
+.taapuna-form { margin-top: 1rem; }
+.taapuna-form iframe { display: block; border: 0; margin-top: 1rem; }
+#taapuna-photos { width: min(94vw, 62rem); border: 0; border-radius: 1rem; }
+#taapuna-photos::backdrop { background: rgb(0 0 0 / 80%); }
+#taapuna-photos img { display: block; width: 100%; height: min(68vh, 43rem); object-fit: contain; }
+#taapuna-photos form { text-align: right; }
+.taapuna-photo-controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
