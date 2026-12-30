@@ -35,9 +35,13 @@ assert.match(page, /Signer et confirmer le bon de visite/);
 assert.match(page, /data-signature-feedback/);
 assert.match(page, /data-signer-error/);
 const listing = await readFile(new URL("terrain-professionnel-punaauia.html", root), "utf8");
-assert.match(listing, /Tally\.FormSubmitted/);
-assert.match(listing, /deuxième email distinct/);
-assert.match(listing, /Signe le document en suivant les instructions affichées/);
+// The land listing deliberately returned to a simple Tally inquiry in 4a27e34.
+// Preserve the personal follow-up and confidentiality, not the retired auto-signature UI.
+assert.match(listing, /data-tally-src="https:\/\/tally\.so\/embed\/RWGO0j\?/);
+assert.match(listing, /href="https:\/\/tally\.so\/r\/RWGO0j"/);
+assert.match(listing, /Je reçois ta demande par email et je te recontacte personnellement/);
+assert.match(listing, /localisation exacte est communiquée après qualification de la demande/);
+assert.doesNotMatch(listing, /Tally\.FormSubmitted|data-visit-confirmation|deuxième email distinct/);
 assert.match(client, /Authorization: "Bearer "/);
 assert.match(client, /certificateBase64/);
 assert.match(client, /Ce nom ne correspond pas à ta demande/);
