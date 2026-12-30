@@ -3,9 +3,10 @@
 
   var AVAILABLE = "AVAILABLE";
   var UNDER_OFFER = "UNDER_OFFER";
+  var UNAVAILABLE = "UNAVAILABLE";
 
   // Ajouter, retirer ou masquer un mandat se fait uniquement dans ce tableau.
-  // Un bien SOLD reste conservé ici, mais n'est pas affiché sur la page.
+  // Les mandats SOLD ou UNAVAILABLE restent archivés ici, sans carte publique.
   var featuredProperties = [
     {
       id: "duplex_pearl",
@@ -32,7 +33,7 @@
       url: "https://villa-wabi-sabi-tahiti.tuduri-mathilde.chatgpt.site/",
       cta: "Découvrir la villa",
       event: "click_wabi_sabi",
-      status: AVAILABLE
+      status: UNAVAILABLE
     }
   ];
 
