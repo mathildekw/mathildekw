@@ -47,13 +47,36 @@ test("join hub and referral funnel are responsive", async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1)).toBe(false);
 });
 
-test("internship landing and application funnel work end to end", async ({ page }) => {
+for (const scenario of [
+  { name: "optional source left blank", source: "", analytics: "denied", attribution: false },
+  { name: "declared source without analytics", source: "Mon école / établissement", analytics: "denied", attribution: true },
+  { name: "source with explicit analytics linkage", source: "Google / moteur de recherche", analytics: "granted", attribution: true },
+  { name: "analytics allowed but linkage declined", source: "Facebook", analytics: "granted", attribution: false },
+]) test(`internship landing and application funnel work end to end: ${scenario.name}`, async ({ page }) => {
+  const analyticsSession = "11111111-2222-4333-8444-555555555555";
+  await page.addInitScript(({ analytics, analyticsSession }) => {
+    localStorage.setItem("mk_analytics_consent", analytics);
+    sessionStorage.setItem("pk_funnel_session", analyticsSession);
+  }, { analytics: scenario.analytics, analyticsSession });
+  await page.route("**/public/events", (route) => route.fulfill({ status: 201, contentType: "application/json", body: '{"recorded":true}' }));
   await page.route("**/buyer-funnel/public/events", (route) => route.fulfill({ status: 201, contentType: "application/json", body: '{"recorded":true}' }));
   await page.route("**/buyer-funnel/public/join", async (route) => {
     const payload = route.request().postDataJSON();
     expect(payload.lead_type).toBe("internship_candidate");
     expect(payload.motivation).toContain("Niveau : Bac +3");
     expect(payload.motivation).toContain("ordinateur : yes");
+    expect(payload.motivation).toContain("Je souhaite découvrir une activité immobilière réelle.");
+    if (scenario.source) expect(payload.motivation).toContain("Site découvert via : " + scenario.source);
+    else expect(payload.motivation).not.toContain("Site découvert via :");
+    if (scenario.analytics === "granted" && scenario.attribution) {
+      expect(payload.session_id).toBe(analyticsSession);
+      expect(payload.motivation).toContain("Attribution de la visite autorisée");
+    } else {
+      expect(payload.session_id).not.toBe(analyticsSession);
+      expect(payload.motivation).not.toContain("Attribution de la visite autorisée");
+    }
+    expect(payload).not.toHaveProperty("discovery_source");
+    expect(payload).not.toHaveProperty("attribution_consent");
     await route.fulfill({ status: 201, contentType: "application/json", body: '{"lead_id":"synthetic-internship"}' });
   });
   await page.goto("/nous-rejoindre/stage/");
@@ -77,6 +100,9 @@ test("internship landing and application funnel work end to end", async ({ page 
   await page.locator("#phone_comfort").selectOption("learning");
   await page.locator("#mobility").selectOption("discuss");
   await page.locator("#motivation").fill("Je souhaite découvrir une activité immobilière réelle.");
+  await expect(page.locator("#discovery_source")).toBeVisible();
+  if (scenario.source) await page.locator("#discovery_source").selectOption(scenario.source);
+  if (scenario.attribution) await page.locator('[name="attribution_consent"]').check();
   await page.locator('[name="privacy_consent"]').check();
   await page.getByRole("button", { name: "Envoyer ma candidature" }).click();
   await expect(page.getByRole("heading", { name: "Merci !" })).toBeVisible();
