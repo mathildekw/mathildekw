@@ -1,6 +1,8 @@
 "use strict";
 const form=document.querySelector('#lead'),steps=[...form.querySelectorAll('[data-step]')],bars=[...document.querySelectorAll('.progress i')],counter=document.querySelector('#counter'),error=document.querySelector('#error'),actions=document.querySelector('#actions'),next=document.querySelector('#next'),success=document.querySelector('#success'),estimate=document.querySelector('#estimation'),sticky=document.querySelector('#sticky-estimation');
 const mode=document.body.dataset.estimationMode==="production"&&location.origin==="https://mathildekw.com"&&location.pathname==="/estimation-immobiliere-tahiti.html"?"production":"preview";
+const query=new URLSearchParams(location.search);
+const qaMode=query.get("measurement_debug")==="1"&&query.get("utm_campaign")==="estimation_tracking_qa"&&query.get("utm_source")==="internal"&&query.get("utm_medium")==="test";
 let step=0,type='',submitting=false,completed=false,formVisible=true,started=false,submission=null,ambiguous=false;
 const recovery=document.querySelector('#form-recovery');
 const replayKey='mk_estimation_pending_v1';
@@ -82,17 +84,21 @@ document.querySelectorAll('.type').forEach(button=>button.addEventListener('clic
 }));
 async function advance(){
   if(step===0||submitting||completed||!validate())return;
+  if(step===2&&qaMode){error.textContent="Test interne : aucune demande réelle n’a été envoyée.";error.hidden=false;return;}
   if(step===2&&mode!=="production"){recover("Ce formulaire doit être ouvert depuis mathildekw.com pour transmettre ta demande.");return;}
   if(step===2&&ambiguous){recover(uncertainMessage());return;}
   if(step===1){measure("estimation_step_completed",{step:2});show(2);return;}
   submitting=true;next.disabled=true;next.textContent="Enregistrement…";error.hidden=true;
   const v=data();
+  let requestAttempted=false;
+  form.setAttribute("aria-busy","true");
   try{
     const base=EstimationIntake.makeRequest(v,type,location.href);
     const fingerprint=JSON.stringify(base);
     if(!submission||submission.fingerprint!==fingerprint)submission={fingerprint,id:EstimationIntake.newSubmissionId()};
     const request=EstimationIntake.makeRequest(v,type,location.href,submission.id);
     pending(true);
+    requestAttempted=true;
     const result=await EstimationIntake.save(request,{mode,href:location.href,config:window.MK_SITE_CONFIG,fetch:window.fetch.bind(window)});
     pending(false);
     measure("estimation_step_completed",{step:3});
@@ -109,13 +115,14 @@ async function advance(){
     // Restore a stable reading position after the form collapses: the confirmation is visible first.
     requestAnimationFrame(()=>{if(window.innerWidth<=760)estimate.scrollIntoView({block:"start",behavior:"instant"});else success.scrollIntoView({block:"nearest",behavior:"instant"});});
   }catch(e){
-    if(e.definitelyRejected){pending(false);recover("L’envoi n’a pas abouti. Tu peux réessayer ou me joindre directement.");}
+    if(!requestAttempted||e.definitelyRejected){pending(false);recover("L’envoi n’a pas abouti. Tu peux réessayer ou me joindre directement.");}
     else{ambiguous=true;recover(uncertainMessage());}
     measure("estimation_form_error",{code:"save_failed"});
-  }finally{submitting=false;next.disabled=false;next.textContent='Demander mon estimation offerte';}
+  }finally{form.removeAttribute("aria-busy");submitting=false;next.disabled=false;next.textContent='Demander mon estimation offerte';}
 }
 form.addEventListener('submit',event=>{event.preventDefault();advance();});
-next.addEventListener('click',advance);
+// Older cached HTML used a type=button; the submit button also permits keyboard submission.
+if(next.type!=="submit")next.addEventListener('click',advance);
 document.querySelector('#back').addEventListener('click',()=>{if(!submitting)show(Math.max(0,step-1));});
 form.addEventListener('change',clearError);
 form.elements.phone.addEventListener('input',()=>form.elements.phone.setCustomValidity(''));
