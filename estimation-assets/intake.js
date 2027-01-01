@@ -24,7 +24,13 @@
   }
   function newSubmissionId(){
     // Idempotency token for the proposed server contract. The real endpoint must enforce it.
-    return typeof crypto!=="undefined"&&typeof crypto.randomUUID==="function"?crypto.randomUUID():null;
+    if(typeof crypto==="undefined")return null;
+    if(typeof crypto.randomUUID==="function")return crypto.randomUUID();
+    if(typeof crypto.getRandomValues!=="function")return null;
+    const bytes=crypto.getRandomValues(new Uint8Array(16));
+    bytes[6]=(bytes[6]&15)|64;bytes[8]=(bytes[8]&63)|128;
+    const hex=Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");
+    return hex.slice(0,8)+"-"+hex.slice(8,12)+"-"+hex.slice(12,16)+"-"+hex.slice(16,20)+"-"+hex.slice(20);
   }
   function makeRequest(value, type, href, submissionId){
     if(!["Maison","Appartement","Terrain"].includes(type))throw new Error("Choisis ton type de bien.");
@@ -57,6 +63,7 @@
       if(!response.ok||result.saved!==true||!result.reference){
         const error=new Error("Enregistrement non confirmé.");
         error.definitelyRejected=[400,401,403,405,413,429].includes(response.status);
+        error.conflict=response.status===409;
         throw error;
       }
       return {saved:true,notification:result.notification,reference:result.reference,...((result.deduplicated===true||result.duplicate===true)?{duplicate:true}:{})};
