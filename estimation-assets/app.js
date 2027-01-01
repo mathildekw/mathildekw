@@ -29,9 +29,7 @@ function measure(event,details={}){
   // Deny by default, and trigger Lead only after the server has confirmed the save.
   if(mode==="production"){
     const privacy=window.estimationTrackingConsent||{};
-    const params={event_category:"seller_lead",form_step:item.step,...(item.code?{error_code:item.code}:{})};
-    if(privacy.analytics===true&&typeof window.gtag==="function")window.gtag("event",event,params);
-    if(privacy.analytics===true&&typeof window.clarity==="function")window.clarity("event",event);
+    // Consent-gated GA4 and Clarity events are handled by tracking.js; Meta remains separate.
     if(event==="estimation_request_saved"&&privacy.marketing===true&&typeof window.fbq==="function")window.fbq("track","Lead",{content_name:"Estimation immobilière à Tahiti"});
   }
 }
