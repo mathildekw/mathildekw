@@ -6,19 +6,30 @@ const qaMode=query.get("measurement_debug")==="1"&&query.get("utm_campaign")==="
 let step=0,type='',submitting=false,completed=false,formVisible=true,started=false,submission=null,ambiguous=false;
 const recovery=document.querySelector('#form-recovery');
 const replayKey='mk_estimation_pending_v1';
-function pending(recent){
+const uuidPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+// Store only the opaque request identifier and timestamp, never contact details.
+let retryId=null;
+function pending(recent,id){
   if(mode!=="production")return;
-  try{if(recent)sessionStorage.setItem(replayKey,String(Date.now()));else sessionStorage.removeItem(replayKey);}catch{}
+  try{if(recent)sessionStorage.setItem(replayKey,JSON.stringify({at:Date.now(),id:id||null}));else sessionStorage.removeItem(replayKey);}catch{}
 }
 function previousPending(){
-  if(mode!=="production")return false;
-  try{const at=Number(sessionStorage.getItem(replayKey));return at>0&&Date.now()-at<7200000;}catch{return false;}
+  if(mode!=="production")return null;
+  try{
+    const value=JSON.parse(sessionStorage.getItem(replayKey)||"null");
+    const at=typeof value==="number"?value:Number(value?.at);
+    if(at>0&&Date.now()-at<7200000)return {id:uuidPattern.test(value?.id||"")?value.id:null};
+  }catch{}
+  return null;
 }
-ambiguous=previousPending();
+const previous=previousPending();
+ambiguous=!!previous;retryId=previous?.id||null;
 function recover(message){
   error.textContent=message;error.hidden=false;recovery.hidden=false;
 }
-function uncertainMessage(){return "Ton envoi est peut-être déjà enregistré. Pour éviter une demande en double, contacte-moi directement : je vérifierai avec toi.";}
+function uncertainMessage(){return retryId
+  ?"La confirmation n’a pas été reçue. Tu peux réessayer avec les mêmes informations, sans créer de doublon, ou me joindre directement."
+  :"Ton envoi est peut-être déjà enregistré. Pour éviter une demande en double, contacte-moi directement : je vérifierai avec toi.";}
 
 const data=()=>Object.fromEntries(new FormData(form).entries());
 const events=[];
@@ -86,21 +97,25 @@ async function advance(){
   if(step===0||submitting||completed||!validate())return;
   if(step===2&&qaMode){error.textContent="Test interne : aucune demande réelle n’a été envoyée.";error.hidden=false;return;}
   if(step===2&&mode!=="production"){recover("Ce formulaire doit être ouvert depuis mathildekw.com pour transmettre ta demande.");return;}
-  if(step===2&&ambiguous){recover(uncertainMessage());return;}
+  if(step===2&&ambiguous&&!retryId){recover(uncertainMessage());return;}
   if(step===1){measure("estimation_step_completed",{step:2});show(2);return;}
   submitting=true;next.disabled=true;next.textContent="Enregistrement…";error.hidden=true;
   const v=data();
   let requestAttempted=false;
+  const wasAmbiguous=ambiguous;
   form.setAttribute("aria-busy","true");
   try{
     const base=EstimationIntake.makeRequest(v,type,location.href);
     const fingerprint=JSON.stringify(base);
-    if(!submission||submission.fingerprint!==fingerprint)submission={fingerprint,id:EstimationIntake.newSubmissionId()};
+    if(ambiguous&&submission&&submission.fingerprint!==fingerprint){recover("Pour vérifier ta première demande, réessaie avec les mêmes informations ou contacte-moi directement.");return;}
+    if(!submission||submission.fingerprint!==fingerprint)submission={fingerprint,id:retryId||EstimationIntake.newSubmissionId()};
+    if(!submission.id){recover("Impossible de sécuriser l’envoi depuis ce navigateur. Contacte-moi directement.");return;}
+    retryId=submission.id;
     const request=EstimationIntake.makeRequest(v,type,location.href,submission.id);
-    pending(true);
+    pending(true,retryId);
     requestAttempted=true;
     const result=await EstimationIntake.save(request,{mode,href:location.href,config:window.MK_SITE_CONFIG,fetch:window.fetch.bind(window)});
-    pending(false);
+    pending(false);retryId=null;ambiguous=false;
     measure("estimation_step_completed",{step:3});
     // A confirmed database save with pending CRM sync is not a confirmed CRM lead.
     // When the endpoint confirms a replay, do not count it a second time.
@@ -115,8 +130,8 @@ async function advance(){
     // Restore a stable reading position after the form collapses: the confirmation is visible first.
     requestAnimationFrame(()=>{if(window.innerWidth<=760)estimate.scrollIntoView({block:"start",behavior:"instant"});else success.scrollIntoView({block:"nearest",behavior:"instant"});});
   }catch(e){
-    if(!requestAttempted||e.definitelyRejected){pending(false);recover("L’envoi n’a pas abouti. Tu peux réessayer ou me joindre directement.");}
-    else{ambiguous=true;recover(uncertainMessage());}
+    if(!wasAmbiguous&&(!requestAttempted||e.definitelyRejected)){pending(false);retryId=null;recover("L’envoi n’a pas abouti. Tu peux réessayer ou me joindre directement.");}
+    else{ambiguous=true;recover(e.conflict?"Cette référence correspond à une autre demande. Contacte-moi pour vérifier ton premier envoi.":uncertainMessage());}
     measure("estimation_form_error",{code:"save_failed"});
   }finally{form.removeAttribute("aria-busy");submitting=false;next.disabled=false;next.textContent='Demander mon estimation offerte';}
 }
